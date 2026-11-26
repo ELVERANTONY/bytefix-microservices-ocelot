@@ -17,5 +17,8 @@ CONTENEDOR="${CONTENEDOR:-bytefix-sql}"
 SA_PASSWORD="${MSSQL_SA_PASSWORD:?Define MSSQL_SA_PASSWORD en .env (copia .env.example)}"
 
 docker cp db/ByteFixDB.sql "$CONTENEDOR:/tmp/ByteFixDB.sql"
+docker cp db/Usuarios.sql "$CONTENEDOR:/tmp/Usuarios.sql"
 docker exec "$CONTENEDOR" /opt/mssql-tools18/bin/sqlcmd \
   -S localhost -U sa -P "$SA_PASSWORD" -C -i /tmp/ByteFixDB.sql
+docker exec "$CONTENEDOR" /opt/mssql-tools18/bin/sqlcmd \
+  -S localhost -U sa -P "$SA_PASSWORD" -C -i /tmp/Usuarios.sql
