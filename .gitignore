@@ -1,0 +1,31 @@
+bin/
+obj/
+**/bin/
+**/obj/
+.vs/
+.vscode/
+.idea/
+*.user
+*.suo
+.DS_Store
+*.log
+appsettings.Development.json
+.env
+
+# Archivos generados y entornos locales
+publish/
+wwwroot/
+venv/
+.venv/
+__pycache__/
+*.pyc
+
+# Evidencias visuales y páginas auxiliares generadas localmente
+/evidencias/
+/README.md
+scripts/capturar-*.py
+scripts/generar-*.py
+
+# Configuración local o secretos
+**/appsettings.Production.json
+**/*secrets*.json

@@ -1,0 +1,63 @@
+@gateway = http://localhost:5100
+@clientesDirecto = http://localhost:5101
+@coordinadorToken = PEGA_AQUI_EL_TOKEN_DE_COORDINADOR
+@tecnicoToken = PEGA_AQUI_EL_TOKEN_DE_TECNICO
+
+### 200 - GET público de ByteFix a través del gateway
+GET {{gateway}}/gateway/tecnicos
+
+### 200 - Clientes con token válido
+GET {{gateway}}/gateway/clientes
+Authorization: Bearer {{coordinadorToken}}
+
+### 201 - Registro público a través del gateway
+POST {{gateway}}/gateway/auth/registro
+Content-Type: application/json
+
+{
+  "correo": "nuevo.usuario@bytefix.pe",
+  "clave": "ClaveSegura123!"
+}
+
+### 204 - Actualización autorizada de un técnico
+PUT {{gateway}}/gateway/tecnicos/1
+Authorization: Bearer {{coordinadorToken}}
+Content-Type: application/json
+
+{
+  "tecnicoId": 1,
+  "documento": "45678912",
+  "nombre": "Luis",
+  "apellido": "Mendoza",
+  "email": "luis.mendoza@bytefix.pe",
+  "telefono": "987111222",
+  "especialidad": "Hardware y laptops",
+  "activo": true
+}
+
+### 401 - El gateway bloquea un endpoint protegido sin token
+GET {{gateway}}/gateway/clientes
+
+### 403 - La API ByteFix conserva las reglas por rol
+POST {{gateway}}/gateway/tecnicos
+Authorization: Bearer {{tecnicoToken}}
+Content-Type: application/json
+
+{
+  "documento": "87654321",
+  "nombre": "Prueba",
+  "apellido": "Rol",
+  "email": "prueba.rol@bytefix.pe",
+  "especialidad": "Hardware",
+  "activo": true
+}
+
+### 404 - Ruta inexistente del gateway
+GET {{gateway}}/gateway/no-existe
+
+### 502 - Detén ClientesApi y ejecuta esta solicitud
+GET {{gateway}}/gateway/clientes
+Authorization: Bearer {{coordinadorToken}}
+
+### 401 directo - ClientesApi no acepta solicitudes sin token
+GET {{clientesDirecto}}/api/clientes
