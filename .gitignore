@@ -29,3 +29,4 @@ scripts/generar-*.py
 # Configuración local o secretos
 **/appsettings.Production.json
 **/*secrets*.json
+.env.azure
