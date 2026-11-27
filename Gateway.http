@@ -3,6 +3,18 @@
 @coordinadorToken = PEGA_AQUI_EL_TOKEN_DE_COORDINADOR
 @tecnicoToken = PEGA_AQUI_EL_TOKEN_DE_TECNICO
 
+### LOGIN Coordinador (copia el token en @coordinadorToken)
+POST {{gateway}}/gateway/auth/login
+Content-Type: application/json
+
+{ "correo": "coordinador@bytefix.com", "clave": "Coordinador123!" }
+
+### LOGIN Tecnico (copia el token en @tecnicoToken)
+POST {{gateway}}/gateway/auth/login
+Content-Type: application/json
+
+{ "correo": "tecnico@bytefix.com", "clave": "Tecnico123!" }
+
 ### 200 - GET público de ByteFix a través del gateway
 GET {{gateway}}/gateway/tecnicos
 
@@ -15,7 +27,7 @@ POST {{gateway}}/gateway/auth/registro
 Content-Type: application/json
 
 {
-  "correo": "nuevo.usuario@bytefix.pe",
+  "correo": "video.local@bytefix.pe",
   "clave": "ClaveSegura123!"
 }
 
